@@ -1,0 +1,1 @@
+"""Sentry weapon-detection package."""

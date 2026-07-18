@@ -1,0 +1,34 @@
+# Sentry configuration. CLI flags override these; secrets come from env vars.
+
+source: 0                 # 0 = default webcam, or "clip.mp4", or "rtsp://user:pass@ip/stream"
+model: models/best.pt     # your trained YOLO weights go here
+imgsz: 640
+device: ""                # "" auto, or "cpu" / "cuda:0" / "mps" (Apple Silicon)
+conf: 0.35                # detection confidence floor
+iou: 0.5
+
+# Label matching is by NAME, not index — works with any class taxonomy.
+gun_classes: [gun, weapon, pistol, rifle, handgun]
+person_classes: [person]
+
+track: true               # ByteTrack stabilizes boxes and gives each object an ID
+vid_stride: 1             # set to 2-3 on weak CPUs to run detection every N frames
+
+alert:
+  window_frames: 8        # look at the last N frames...
+  persistence_frames: 5   # ...and only alert if a weapon appears in >= this many
+  min_conf: 0.45          # a detection must clear this to count toward an alert
+  cooldown_seconds: 20    # minimum gap between alerts (no spam)
+  save_snapshots: true
+  save_clips: true
+  clip_seconds: 6
+  output_dir: alerts
+  sound: true
+  webhook_url: ""         # optional; better set via ALERT_WEBHOOK_URL env var
+
+display:
+  show_window: true
+  show_fps: true
+
+record_output: false      # set true to also save an annotated session video
+output_video: output.avi

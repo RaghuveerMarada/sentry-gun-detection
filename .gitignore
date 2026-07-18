@@ -1,0 +1,23 @@
+# Model weights — keep large binaries out of git (host on Releases / LFS / Drive)
+models/*.pt
+models/*.onnx
+models/*.engine
+
+# Runtime output
+alerts/*.jpg
+alerts/*.mp4
+alerts/*.avi
+alerts/events.csv
+output*.avi
+output*.mp4
+runs/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# OS
+.DS_Store

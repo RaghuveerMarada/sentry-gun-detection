@@ -1,0 +1,7 @@
+ultralytics>=8.2.0
+opencv-python>=4.8.0
+numpy>=1.24
+pyyaml>=6.0
+requests>=2.31
+# Optional — only needed for the web dashboard (src/web.py):
+# flask>=3.0
