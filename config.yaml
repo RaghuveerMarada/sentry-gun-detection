@@ -1,7 +1,7 @@
 # Sentry configuration. CLI flags override these; secrets come from env vars.
 
 source: 0                 # 0 = default webcam, or "clip.mp4", or "rtsp://user:pass@ip/stream"
-model: models/best.pt     # your trained YOLO weights go here
+model: models/best_v2.pt  # v2 = hackathon best.pt fine-tuned on UGR pistols (2026-07-19); v1 kept as models/best.pt
 imgsz: 640
 device: ""                # "" auto, "cpu", "cuda:0", or "mps" — on this Mac, mps runs ~77 FPS vs ~30 on CPU
 conf: 0.35                # detection confidence floor

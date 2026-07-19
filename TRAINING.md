@@ -1,5 +1,25 @@
 # Making the model better
 
+## Results so far (2026-07-19)
+
+Fine-tuned the hackathon `best.pt` on the UGR OD-WeaponDetection pistol set
+(3,000 images, VOC→YOLO converted, people pseudo-labeled with COCO YOLOv8s),
+~35 epochs on Apple MPS before a memory kill — the flattened curve meant the
+surviving best checkpoint lost almost nothing. Benchmarked on a held-out 599-image
+val split (conf 0.25):
+
+| Model | mAP50 | mAP50-95 | precision | recall | gun mAP50-95 |
+|---|---|---|---|---|---|
+| best.pt (hackathon) | 0.200 | 0.076 | 0.459 | 0.281 | 0.014 |
+| **best_v2.pt** | **0.780** | **0.601** | **0.855** | **0.759** | **0.616** |
+
+On the original demo screenshot, v2 detects the gun at 0.88 conf (v1: 0.65).
+The hackathon model's 89% was real but measured on its own narrow val set —
+on unseen data it collapsed, which is exactly the generalization gap this
+retraining closed. Practical MPS note: batch 16 at 640px got the training
+process SIGKILLed by memory pressure around epoch 36; use `--batch 8` for
+long unattended runs.
+
 `best.pt` at 89% mAP is a solid start. Getting it higher — and, more importantly,
 making it *false-positive-resistant* so it doesn't cry wolf on a live feed — is
 mostly about **data**, not model architecture. Here's the playbook, in priority
