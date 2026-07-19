@@ -15,7 +15,7 @@ DEFAULTS: dict = {
     "conf": 0.35,
     "iou": 0.5,
     "gun_classes": ["gun", "weapon", "pistol", "rifle", "handgun"],
-    "person_classes": ["person"],
+    "person_classes": ["person", "human"],
     "track": True,
     "vid_stride": 1,
     "alert": {

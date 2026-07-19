@@ -3,13 +3,13 @@
 source: 0                 # 0 = default webcam, or "clip.mp4", or "rtsp://user:pass@ip/stream"
 model: models/best.pt     # your trained YOLO weights go here
 imgsz: 640
-device: ""                # "" auto, or "cpu" / "cuda:0" / "mps" (Apple Silicon)
+device: ""                # "" auto, "cpu", "cuda:0", or "mps" — on this Mac, mps runs ~77 FPS vs ~30 on CPU
 conf: 0.35                # detection confidence floor
 iou: 0.5
 
 # Label matching is by NAME, not index — works with any class taxonomy.
 gun_classes: [gun, weapon, pistol, rifle, handgun]
-person_classes: [person]
+person_classes: [person, human]   # this best.pt names its classes {0: Gun, 1: Human}
 
 track: true               # ByteTrack stabilizes boxes and gives each object an ID
 vid_stride: 1             # set to 2-3 on weak CPUs to run detection every N frames
