@@ -30,6 +30,7 @@ def main():
     p.add_argument("--imgsz", type=int, default=640)
     p.add_argument("--batch", type=int, default=16)
     p.add_argument("--device", default="")
+    p.add_argument("--name", default="weapons", help="output run name under runs/")
     args = p.parse_args()
 
     model = YOLO(args.base)
@@ -45,7 +46,7 @@ def main():
         degrees=5.0, translate=0.1, scale=0.5,
         fliplr=0.5, mosaic=1.0, mixup=0.1,
         patience=25,
-        project="runs", name="weapons",
+        project="runs", name=args.name,
     )
 
     metrics = model.val()
