@@ -15,12 +15,14 @@ def main():
     p.add_argument("--data", required=True, help="data.yaml with a val split")
     p.add_argument("--imgsz", type=int, default=640)
     p.add_argument("--conf", type=float, default=0.25)
+    p.add_argument("--device", default="", help='"", "cpu", "cuda:0", or "mps"')
     args = p.parse_args()
 
     from ultralytics import YOLO
 
     model = YOLO(args.model)
-    m = model.val(data=args.data, imgsz=args.imgsz, conf=args.conf, verbose=False)
+    m = model.val(data=args.data, imgsz=args.imgsz, conf=args.conf,
+                  device=args.device or None, verbose=False)
 
     print(f"\n=== {args.model} on {args.data} ===")
     print(f"mAP50-95 : {m.box.map:.3f}")
