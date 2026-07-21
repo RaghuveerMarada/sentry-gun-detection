@@ -21,3 +21,11 @@ venv/
 
 # OS
 .DS_Store
+
+datasets/_src/
+datasets/confusers/
+datasets/confusers_test/
+datasets/weapons/
+datasets/weapons_hardened/
+datasets/ugr_pistols/
+eval/
