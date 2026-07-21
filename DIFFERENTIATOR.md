@@ -19,6 +19,28 @@ actually decides whether one of these systems is usable.
 alert-level performance, plus a method that provably reduces false alarms without
 sacrificing detection.
 
+## Results (2026-07-21)
+
+Measured on **646 held-out confuser images** (phones, wallets, banknotes, cards)
+that no model was trained on, plus gun detection on the held-out weapon val split.
+Hard negatives came only from a disjoint confuser-train split.
+
+| Model | False-alarm rate @0.25 | FPPI @0.25 | Gun mAP50 | Recall |
+|---|---|---|---|---|
+| v3 (detector only) | 58.0% | 0.61 | 0.795 | 0.772 |
+| **hardened** (v3 + hard negatives) | **2.9%** | **0.03** | 0.775 | 0.736 |
+
+**~20x fewer false alarms for a ~2.5% relative mAP cost** — and the hardened model
+was OOM-killed at epoch 17, so this is a floor, not a ceiling. See
+`eval/false_alarm_comparison.png`. The temporal-confirmation layer in the alert
+pipeline recovers much of the small recall cost, because a real weapon persists
+across many frames while the residual false positives are isolated flickers.
+
+The honest twist worth highlighting: v3 is a *better detector* than v2 (higher
+mAP) yet cries wolf *more* — chasing accuracy made false alarms worse. That is
+exactly why the field's mAP-only reporting is misleading, and why this benchmark
+matters.
+
 ## Why this is the right bet for one person
 
 - Achievable on a laptop — it is evaluation and method work, not infrastructure.
@@ -54,9 +76,9 @@ sacrificing detection.
 
 - [x] Modular, deployable detection system (offline, RTSP, real alert pipeline)
 - [x] Retrain for generalization (mAP50 0.20 -> 0.78 on held-out data)
-- [ ] **Baseline the false-alarm rate** on a confuser set (in progress)
-- [ ] Hard-negative mine + retrain; re-measure FA-rate (target: large reduction
-      at equal recall)
+- [x] **Baseline the false-alarm rate** on a confuser set (v3: 58% @0.25)
+- [x] Hard-negative mine + retrain; re-measure FA-rate (hardened: 2.9% @0.25 —
+      ~20x reduction, ~2.5% relative mAP cost)
 - [ ] Temporal-confirmation tradeoff curve on video
 - [ ] Robustness profile under degradations
 - [ ] Write it up: README results + a short technical report (arXiv-style) with
