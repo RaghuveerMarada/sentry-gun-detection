@@ -29,3 +29,8 @@ datasets/weapons/
 datasets/weapons_hardened/
 datasets/ugr_pistols/
 eval/
+
+# local test/run artifacts
+test_gun_clip.mp4
+train*.log
+runs/
