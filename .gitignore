@@ -34,3 +34,6 @@ eval/
 test_gun_clip.mp4
 train*.log
 runs/
+yolov8s.pt
+*.pt
+!models/best_hardened.pt
